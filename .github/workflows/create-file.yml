@@ -1,0 +1,18 @@
+name: Local File Creation
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  create-file:
+    runs-on: self-hosted
+
+    steps:
+      - name: Create file
+        run: |
+          echo "Hello from my localhost" > message.txt
+
+      - name: Display file
+        run: type message.txt
