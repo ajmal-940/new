@@ -1,4 +1,5 @@
-name: Local File Creation
+
+name: Automated File Project
 
 on:
   push:
@@ -6,13 +7,31 @@ on:
       - main
 
 jobs:
-  create-file:
-    runs-on: self-hosted
+  file-creation:
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Create file
-        run: |
-          echo "Hello from my localhost" > message.txt
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Display file
-        run: type message.txt
+      - name: Create project directory
+        run: mkdir -p myproject
+
+      - name: Create files
+        run: |
+          echo "Welcome to DevOps" > myproject/info.txt
+          echo "Learning GitHub Actions" > myproject/learning.txt
+          date > myproject/date.txt
+
+      - name: Display files
+        run: |
+          cat myproject/info.txt
+          cat myproject/learning.txt
+          cat myproject/date.txt
+
+      - name: Upload project files
+        uses: actions/upload-artifact@v4
+        with:
+          name: myproject-backup
+          path: myproject/
+
